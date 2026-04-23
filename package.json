@@ -1,0 +1,40 @@
+{
+  "name": "ashoka-heritage-archive",
+  "version": "1.0.0",
+  "description": "A digital heritage archive and project management dashboard inspired by Emperor Ashoka's legacy",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8080",
+    "dev": "python -m http.server 8080",
+    "build": "echo 'Static site - no build step required'",
+    "serve": "npx serve . -p 8080",
+    "lint": "eslint app.js",
+    "format": "prettier --write app.js"
+  },
+  "keywords": [
+    "heritage",
+    "archive",
+    "dashboard",
+    "ashoka",
+    "project-management",
+    "static-site"
+  ],
+  "author": "ASHOKA Team",
+  "license": "MIT",
+  "devDependencies": {
+    "eslint": "^8.56.0",
+    "prettier": "^3.1.1",
+    "serve": "^14.2.1"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/username/ashoka-heritage-archive"
+  },
+  "bugs": {
+    "url": "https://github.com/username/ashoka-heritage-archive/issues"
+  },
+  "homepage": "https://github.com/username/ashoka-heritage-archive#readme"
+}

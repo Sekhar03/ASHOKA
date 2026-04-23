@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASHOKA — The Heritage Archive</title>
+    <meta name="author" content="Sekhar">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+    <style>
+        :root {
+            --bg: #0c0a09;
+            --gold: #d4af37;
+            --gold-light: #f3e5ab;
+            --paper: rgba(41, 37, 36, 0.4);
+            --border: rgba(212, 175, 55, 0.2);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background-color: var(--bg);
+            background-image: radial-gradient(circle at 50% 50%, #1c1917 0%, #0c0a09 100%);
+            color: #e7e5e4;
+            font-family: 'Playfair Display', serif;
+            min-height: 100vh;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 4rem 2rem; }
+
+        header { text-align: center; margin-bottom: 5rem; }
+        h1 { 
+            font-family: 'Cinzel', serif; font-size: 5rem; font-weight: 900; 
+            color: var(--gold); letter-spacing: 0.2em; text-transform: uppercase;
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+        }
+        .subtitle { font-style: italic; font-size: 1.2rem; opacity: 0.6; margin-top: 1rem; }
+
+        .archive-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 3rem; }
+        
+        .artifact-card {
+            background: var(--paper); border: 1px solid var(--border);
+            padding: 3rem; border-radius: 4px; transition: 0.5s;
+            position: relative; overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+        .artifact-card:hover { border-color: var(--gold); transform: translateY(-10px); }
+        .artifact-card::before {
+            content: '⬥'; position: absolute; top: 1rem; left: 50%; transform: translateX(-50%);
+            color: var(--gold); font-size: 1.5rem;
+        }
+
+        h2 { font-family: 'Cinzel', serif; font-size: 1.5rem; color: var(--gold-light); margin-bottom: 1.5rem; }
+        p { line-height: 1.8; opacity: 0.8; font-size: 1.1rem; }
+
+        .tag { 
+            display: inline-block; padding: 0.4rem 1rem; border: 1px solid var(--gold);
+            color: var(--gold); font-size: 0.7rem; text-transform: uppercase;
+            letter-spacing: 0.1em; margin-top: 2rem;
+        }
+
+        /* ── DECORATIVE ELEMENTS ── */
+        .corner { position: fixed; width: 100px; height: 100px; border: 1px solid var(--gold); opacity: 0.1; }
+        .top-left { top: 20px; left: 20px; border-right: 0; border-bottom: 0; }
+        .top-right { top: 20px; right: 20px; border-left: 0; border-bottom: 0; }
+        .bottom-left { bottom: 20px; left: 20px; border-right: 0; border-top: 0; }
+        .bottom-right { bottom: 20px; right: 20px; border-left: 0; border-top: 0; }
+    </style>
+</head>
+<body>
+    <div class="corner top-left"></div>
+    <div class="corner top-right"></div>
+    <div class="corner bottom-left"></div>
+    <div class="corner bottom-right"></div>
+
+    <div class="container">
+        <header>
+            <h1>Ashoka</h1>
+            <p class="subtitle">Preserving the Dharma of the Great Mauryan Realm</p>
+        </header>
+
+        <div class="archive-grid">
+            <div class="artifact-card">
+                <h2>The Lion Capital</h2>
+                <p>The cosmic wheel of law, carved in polished sandstone. A symbol of authority and eternal vigilance across the sub-continent.</p>
+                <div class="tag">Circa 250 BCE</div>
+            </div>
+            <div class="artifact-card">
+                <h2>Rock Edict XIII</h2>
+                <p>The profound transformation following the Kalinga war. A decree of non-violence and social welfare etched into the very bones of the earth.</p>
+                <div class="tag">Kalinga Inscription</div>
+            </div>
+            <div class="artifact-card">
+                <h2>The Dharma Chakra</h2>
+                <p>The wheel that turns in silence. Maintaining the balance of ethics, morality, and governance in a fragmented world.</p>
+                <div class="tag">Symbol of Unity</div>
+            </div>
+        </div>
+
+        <div style="margin-top: 8rem; text-align: center; opacity: 0.4; font-size: 0.9rem; letter-spacing: 0.1em;">
+            "ALL MEN ARE MY CHILDREN" — THE DECREE OF BELOVED-OF-THE-GODS
+        </div>
+
+        <div style="margin-top: 4rem; text-align: center; font-size: 0.75rem; opacity: 0.3; letter-spacing: 0.2em; font-family: 'Cinzel', serif;">
+            Curated & Preserved by <span style="color: var(--gold); font-weight: 700;">SEKHAR</span>
+        </div>
+    </div>
+
+    <script>
+        // Subtle Scroll Reveal for a premium museum feel
+        const cards = document.querySelectorAll('.artifact-card');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = 1;
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        cards.forEach(card => {
+            card.style.opacity = 0;
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'all 0.8s ease-out';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
